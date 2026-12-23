@@ -88,18 +88,26 @@ real dispatcher and the real visual gate, then reports the verdict as JSON. Add
 database, auth, or storage. It answers 404 unless the deployment sets
 `RESUME_RENDER_SELFTEST=1`.
 
-Verified on the Vercel preview for commit `9133024` with the flag on: engine
-`react-pdf`, one page, every gate check passed, minimum font 9.5pt.
+Verified on the protected Vercel preview for commit `ac511a9` on 2026-12-22:
+engine `react-pdf`, one page, every visual check passed, minimum font 9.5pt.
+This is a synthetic renderer self-test, not an authenticated export test.
+Keep `RESUME_RENDER_SELFTEST` unset in production.
 
 ## Remaining before public launch
 
-1. Merge this PR. With the flag off, production keeps the legacy engine.
-2. Set `RESUME_RENDER_ENGINE=react-pdf` in the Production environment and
-   redeploy.
-3. Run one real resume end to end on the live site: sign in, upload, generate,
-   export. Preview deployments of this branch cannot do this because the backend
-   secrets exist only in Production.
-4. Optional later: a second and third template.
+1. Rerun required CI on the exact candidate and obtain approval before
+   changing the production baseline. With the flag off, production keeps
+   the legacy engine.
+2. In an authenticated preview with an isolated database and storage, use a
+   synthetic account and resume to test intake, generation, a saved edit, PDF
+   preview and download, and reopening the saved draft. Do not point Preview
+   at production data. Capture the finished PDF and visual check result.
+3. Only after that passes and production rollout is approved, enable
+   `RESUME_RENDER_ENGINE=react-pdf`, redeploy, and repeat the authenticated
+   smoke test on the live deployment. If the flow fails, roll back the flag.
+
+PDF rendering and resume writing are separate acceptance checks. A passing
+visual check does not establish factual accuracy or quality of tailoring.
 
 ## Rollback
 
