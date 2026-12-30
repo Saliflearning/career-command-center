@@ -26,7 +26,10 @@ describe("GET /api/export/[id]/download", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     (getServerSession as jest.Mock).mockResolvedValue({ user: { id: USER_ID } });
-    (db.resume.findFirst as jest.Mock).mockResolvedValue({ state: "EXPORTED" });
+    (db.resume.findFirst as jest.Mock).mockResolvedValue({
+      state: "EXPORTED",
+      exportedAt: new Date("2026-01-01T00:00:00Z"),
+    });
     (storage.download as jest.Mock).mockResolvedValue(Buffer.from("%PDF-verified"));
     (isResumeExportableState as unknown as jest.Mock).mockReturnValue(true);
   });
@@ -91,4 +94,19 @@ describe("GET /api/export/[id]/download", () => {
       error: "The exported PDF is not available. Render it again and retry.",
     });
   });
+
+  it.each(["USER_EDITING", "TRACKED"])(
+    "does not serve a stored PDF once an edit invalidates its export (%s)",
+    async (state) => {
+      (db.resume.findFirst as jest.Mock).mockResolvedValue({ state, exportedAt: null });
+
+      const response = await GET(
+        new NextRequest(`http://localhost/api/export/${RESUME_ID}/download`),
+        params
+      );
+
+      expect(response.status).toBe(409);
+      expect(storage.download).not.toHaveBeenCalled();
+    }
+  );
 });

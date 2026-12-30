@@ -23,7 +23,7 @@ const tabs = [
     features: [
       "Role-specific section planning",
       "Context-aware skill selection",
-      "Claim verification before export",
+      "Editable drafts and PDF preview",
     ],
   },
   {

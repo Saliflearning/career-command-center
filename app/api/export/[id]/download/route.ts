@@ -28,12 +28,13 @@ export async function GET(
 
   const resume = await db.resume.findFirst({
     where: { id, userId: session.user.id },
-    select: { state: true },
+    select: { state: true, exportedAt: true },
   });
   if (!resume) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
-  if (!isResumeExportableState(resume.state)) {
+  // A saved edit clears exportedAt but does not remove the previous PDF object.
+  if (!isResumeExportableState(resume.state) || !resume.exportedAt) {
     return NextResponse.json(
       { error: "Render the completed resume before downloading it." },
       { status: 409 }
