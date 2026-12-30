@@ -25,10 +25,22 @@ describe("public marketing claims", () => {
     ["unsupported speed promise", /(?:under one minute|in seconds)/i],
     ["fabricated waitlist count", /\+500/],
     ["unsupported compliance claim", /soc\s*2/i],
+    ["enforced claim-by-claim approval", /approve every claim|required before every final export|claim verification before export/i],
+    ["blanket writing-quality promise", /truthful resumes for every role/i],
     ["stale launch date", /q3\s+2025/i],
     ["fabricated numeric product score", /(?:ats score\s*:\s*\d|94\s*\/\s*100|90\+)/i],
   ])("does not publish a %s", (_label, pattern) => {
     expect(publicCopy).not.toMatch(pattern);
+  });
+
+  it("identifies the public beta and links to data-use guidance before intake", () => {
+    const home = read("app/(marketing)/page.tsx");
+    const hero = home.split("</section>")[0];
+
+    expect(hero).toContain("Public beta");
+    expect(hero).not.toMatch(/Now Open/i);
+    expect(hero).toContain('href="/privacy"');
+    expect(hero).toMatch(/do not upload confidential or regulated data/i);
   });
 
   it("routes the public get-started page to account creation without a dead form", () => {

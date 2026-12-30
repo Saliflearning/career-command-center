@@ -32,7 +32,7 @@ const painPoints = [
     icon: ZapIcon,
     iconBg: "bg-amber-50 text-amber-600",
     title: "Repetitive Rewriting",
-    body: "Create a role-specific draft from your source resume and verified career profile, then review every change before export.",
+    body: "Create a role-specific draft from your resume and saved Career Profile, then review it before you use it.",
   },
 ];
 
@@ -50,7 +50,7 @@ const steps = [
   {
     number: "3",
     title: "Review, edit, and export",
-    body: "Preview the generated resume, edit it in the workspace, verify every claim, and export a PDF.",
+    body: "Review the draft for accuracy, make edits in the workspace, and preview the PDF before downloading.",
   },
 ];
 
@@ -60,7 +60,7 @@ const steps = [
 const commitments = [
   {
     quote:
-      "Generation is constrained by the resume and career evidence you provide. You review and approve the final claims.",
+      "CCC drafts from your resume and career evidence. Check the draft against your experience and correct anything inaccurate.",
     name: "Evidence first",
     role: "Generation standard",
   },
@@ -72,7 +72,7 @@ const commitments = [
   },
   {
     quote:
-      "You stay in control: preview everything, edit anything, and approve every claim before a single page leaves the app.",
+      "You can review and edit your draft, then preview the finished PDF before downloading it.",
     name: "You have the final word",
     role: "Our control rule",
   },
@@ -97,7 +97,7 @@ const comparisonRows = [
   {
     feature: "Final decision",
     manual: "Candidate reviews the resume",
-    ccc: "Candidate still reviews every claim",
+    ccc: "Candidate is responsible for checking the final draft",
   },
   {
     feature: "Outcome",
@@ -116,7 +116,7 @@ export default function MarketingHomePage() {
           <div className="inline-flex items-center gap-1.5 bg-[#FFF3CD] text-[#785a1a] border border-[#e9c176]/40 px-3 py-1 rounded-full">
             <CheckCircleIcon className="w-3.5 h-3.5" />
             <span className="font-mono text-[12px] font-medium tracking-[0.05em] uppercase">
-              Now Open
+              Public beta
             </span>
           </div>
 
@@ -147,6 +147,13 @@ export default function MarketingHomePage() {
             </div>
           </div>
 
+          <p className="max-w-lg text-sm leading-relaxed text-on-surface-variant">
+            This is a public demo. Do not upload confidential or regulated data.{" "}
+            <Link href="/privacy" className="font-medium underline underline-offset-2">
+              Read our privacy policy
+            </Link>
+          </p>
+
           {/* Stat card */}
           <div className="mt-4 inline-flex items-center gap-4 bg-white border border-outline-variant rounded-xl px-5 py-4 shadow-sm">
             <div>
@@ -163,7 +170,7 @@ export default function MarketingHomePage() {
                 Review
               </p>
               <p className="text-xs text-on-surface-variant mt-1">
-                required before every final export
+                check your draft for accuracy
               </p>
             </div>
           </div>
@@ -434,8 +441,7 @@ export default function MarketingHomePage() {
                 Ready to command your career?
               </h2>
               <p className="text-lg text-white/80 max-w-2xl mx-auto">
-                Turn your verified experience into tailored, truthful resumes for every role you target.
-                Start building your career memory today.
+                Build a tailored draft from your experience and review it before applying.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 max-w-lg mx-auto">
